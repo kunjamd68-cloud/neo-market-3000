@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Neo Market Year 3000 - Futuristic AI Product Marketplace" />
+<meta name="author" content="Kush Kumar Kunjam" />
+<title>NEO-MARKET // YEAR 3000 AD SYSTEM</title>
+<style>
+:root{
+--c1:#00fff2;
+--c2:#0066ff;
+--bg:#02030a;
+--glass:rgba(0,255,255,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui;}
+body{
+background:radial-gradient(circle at top,#050816,var(--bg),#000);
+color:var(--c1);
+overflow-x:hidden;
+}
+canvas{
+position:fixed;
+inset:0;
+z-index:-3;
+}
+.overlay{
+position:fixed;
+inset:0;
+background:radial-gradient(circle at center,rgba(0,255,255,0.08),transparent 60%);
+backdrop-filter: blur(16px);
+z-index:-2;
+}
+.header{text-align:center;padding:30px 10px;}
+h1{
+font-size:3rem;
+letter-spacing:6px;
+text-shadow:0 0 25px var(--c1),0 0 60px var(--c2);
+animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+.search{display:flex;justify-content:center;margin:20px;}
+.search input{
+width:60%;padding:12px;border-radius:12px;border:none;outline:none;
+background:rgba(0,255,255,0.08);color:#0ff;
+box-shadow:0 0 15px rgba(0,255,255,0.2);
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+padding:20px;
+}
+.card{
+background:var(--glass);
+border:1px solid rgba(0,255,255,0.2);
+border-radius:18px;
+padding:15px;
+box-shadow:0 0 25px rgba(0,255,255,0.1);
+transition:0.3s;
+}
+.card:hover{transform:scale(1.05);box-shadow:0 0 40px rgba(0,255,255,0.3);}
+.price{color:#0f0;font-weight:bold;}
+button{
+margin-top:10px;
+padding:10px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,var(--c1),var(--c2));
+color:#000;font-weight:bold;cursor:pointer;width:100%;
+}
+.cart{
+position:fixed;
+right:20px;
+top:20px;
+background:rgba(0,255,255,0.08);
+border:1px solid rgba(0,255,255,0.3);
+padding:10px 15px;
+border-radius:12px;
+}
+footer{
+text-align:center;
+padding:20px;
+margin-top:30px;
+color:#fff;
+opacity:0.7;
+font-size:14px;
+}
+</style>
+</head>
+<body><canvas id="bg"></canvas>
+
+<div class="overlay"></div><div class="header">
+<h1>NEO-MARKET</h1>
+<p>YEAR 3000 INTELLIGENT PRODUCT SYSTEM</p>
+</div><div class="search">
+<input id="search" oninput="filter()" placeholder="Search future products..." />
+</div><div class="cart">🛒 Cart: <span id="cart">0</span></div><div class="grid" id="grid"></div><footer>
+Created by <b>Kush Kumar Kunjam</b> | Neo-Market Prototype v1.0 | Future Web System
+</footer><script>
+const c=document.getElementById('bg');
+const x=c.getContext('2d');
+c.width=innerWidth;c.height=innerHeight;
+let p=[];
+for(let i=0;i<120;i++)p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2,dx:(Math.random()-0.5)*2,dy:(Math.random()-0.5)*2});
+function draw(){x.clearRect(0,0,c.width,c.height);
+for(let i of p){i.x+=i.dx;i.y+=i.dy;if(i.x<0||i.x>c.width)i.dx*=-1;if(i.y<0||i.y>c.height)i.dy*=-1;x.beginPath();x.arc(i.x,i.y,i.r,0,Math.PI*2);x.fillStyle="#0ff";x.fill();}
+requestAnimationFrame(draw);}draw();
+
+const products=[
+{name:"Neural Learning Chip",price:"₹2999",desc:"Boost brain learning speed x10"},
+{name:"Self-Charge Smart Wear",price:"₹4999",desc:"Generates energy from movement"},
+{name:"AI Fitness Trainer Bot",price:"₹7999",desc:"Personal holographic coach"},
+{name:"Anti-Gravity Shoes",price:"₹9999",desc:"Reduced weight movement system"},
+{name:"Nano Repair Health Patch",price:"₹1999",desc:"Instant body recovery tech"},
+{name:"Smart Oxygen Mask",price:"₹1499",desc:"Air purification + oxygen boost"}
+];
+
+let cart=0;
+
+function render(list=products){
+const g=document.getElementById('grid');
+g.innerHTML="";
+list.forEach(p=>{
+g.innerHTML+=`<div class='card'><h3>${p.name}</h3><p>${p.desc}</p><div class='price'>${p.price}</div><button onclick='buy()'>BUY NOW</button></div>`;
+});
+}
+
+function buy(){cart++;document.getElementById('cart').innerText=cart;}
+
+function filter(){let v=document.getElementById('search').value.toLowerCase();render(products.filter(p=>p.name.toLowerCase().includes(v)));}
+
+render();
+</script></body>
+</html>
